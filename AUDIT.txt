@@ -1,0 +1,174 @@
+# Verification record
+
+Revision e5de4808609457421f420fa0d724032d0ffbdb75
+
+GitHub Actions run https://github.com/nakanoh/szymanski-l5-shared-orders/actions/runs/52761707750
+Job verify through the archive step. See the run page for its final conclusion.
+
+Twelve checked declarations. SELF-CONTAINED / EXPLICIT within the scope of source/README.md.
+No external theorem parameter. No claim of a solution of the upstream conjecture.
+Source archive hashes and manuscript fidelity UNVERIFIED. No tamper count certified.
+The W4 extremal estimates, H4 coefficient computation and D5/D6 lower bounds are excluded.
+
+The duplicate searches preceded development. No same-result match was identified.
+Raw empty responses and related PR identifiers follow. Nonempty PR rows list selected fields.
+This record does not establish novelty.
+
+{"query":"is:pr is:open Szymanski","repo":"google-deepmind/formal-conjectures","raw":{"issues":[]}}
+{"query":"is:pr is:open Szymański","repo":"google-deepmind/formal-conjectures","raw":{"issues":[]}}
+{"query":"is:pr is:open \"shared orders\"","repo":"google-deepmind/formal-conjectures","matched_prs":[{"issue_number":11226,"title":"feat(Wikipedia/PathPartitionConjecture): formalize the path partition conjecture","url":"https://github.com/google-deepmind/formal-conjectures/pull/11226"}]}
+{"query":"is:pr is:open \"hypercube routing\"","repo":"google-deepmind/formal-conjectures","raw":{"issues":[]}}
+{"query":"is:pr is:closed Szymanski","repo":"google-deepmind/formal-conjectures","matched_prs":[{"issue_number":9450,"title":"feat(Wikipedia): add Szymanski's conjecture","url":"https://github.com/google-deepmind/formal-conjectures/pull/9450"}]}
+{"query":"is:pr is:closed Szymański","repo":"google-deepmind/formal-conjectures","matched_prs":[{"issue_number":9450,"title":"feat(Wikipedia): add Szymanski's conjecture","url":"https://github.com/google-deepmind/formal-conjectures/pull/9450"}]}
+{"query":"is:pr is:closed \"shared orders\"","repo":"google-deepmind/formal-conjectures","raw":{"issues":[]}}
+{"query":"is:pr is:closed \"hypercube routing\"","repo":"google-deepmind/formal-conjectures","matched_prs":[{"issue_number":9450,"title":"feat(Wikipedia): add Szymanski's conjecture","url":"https://github.com/google-deepmind/formal-conjectures/pull/9450"}]}
+{"query":"is:pr is:merged Szymanski","repo":"google-deepmind/formal-conjectures","matched_prs":[{"issue_number":9450,"title":"feat(Wikipedia): add Szymanski's conjecture","url":"https://github.com/google-deepmind/formal-conjectures/pull/9450"}]}
+{"query":"is:pr is:merged Szymański","repo":"google-deepmind/formal-conjectures","matched_prs":[{"issue_number":9450,"title":"feat(Wikipedia): add Szymanski's conjecture","url":"https://github.com/google-deepmind/formal-conjectures/pull/9450"}]}
+{"query":"is:pr is:merged \"shared orders\"","repo":"google-deepmind/formal-conjectures","raw":{"issues":[]}}
+{"query":"is:pr is:merged \"hypercube routing\"","repo":"google-deepmind/formal-conjectures","matched_prs":[{"issue_number":9450,"title":"feat(Wikipedia): add Szymanski's conjecture","url":"https://github.com/google-deepmind/formal-conjectures/pull/9450"}]}
+{"query":"is:pr is:open Szymanski cutwidth","repo":"google-deepmind/formal-conjectures","raw":{"issues":[]}}
+{"query":"is:pr is:merged Szymanski cutwidth","repo":"google-deepmind/formal-conjectures","raw":{"issues":[]}}
+{"query":"is:pr is:closed Szymanski cutwidth","repo":"google-deepmind/formal-conjectures","raw":{"issues":[]}}
+{"query":"is:pr is:merged hypercube congestion","repo":"google-deepmind/formal-conjectures","raw":{"issues":[]}}
+{"query":"is:pr is:closed hypercube congestion","repo":"google-deepmind/formal-conjectures","raw":{"issues":[]}}
+{"query":"is:pr is:open hypercube congestion","repo":"google-deepmind/formal-conjectures","raw":{"issues":[]}}
+{"query":"is:pr is:closed Szymanski shared orders","repo":"google-deepmind/formal-conjectures","raw":{"issues":[]}}
+{"query":"is:pr is:merged Szymanski shared orders","repo":"google-deepmind/formal-conjectures","raw":{"issues":[]}}
+{"query":"is:pr is:open Szymanski shared orders","repo":"google-deepmind/formal-conjectures","raw":{"issues":[]}}
+{"schema_version":1,"revision":4680,"release":"2c6f2044352446f36a536f6e76d9d359c28e316905a039c869a38c50232e46a2","totals":{"results":4677,"projects":3496},"entries":[],"previous":null,"next":null,"dropped":[],"message":null}
+
+----- logs/revision.log -----
+e5de4808609457421f420fa0d724032d0ffbdb75
+
+----- logs/authors.log -----
+Hirofumi Nakano <548145+nakanoh@users.noreply.github.com>
+Hirofumi Nakano <548145+nakanoh@users.noreply.github.com>
+
+----- logs/manifest.log -----
+.github/workflows/verify.yml: OK
+.gitignore: OK
+Affine.lean: OK
+Arithmetic.lean: OK
+Audit.lean: OK
+Challenge.lean: OK
+LICENSE: OK
+README.md: OK
+Separation.lean: OK
+Solution.lean: OK
+Width.lean: OK
+comparator.json: OK
+evidence/README.md: OK
+evidence/palomar.json: OK
+evidence/pr.jsonl: OK
+formalization.yaml: OK
+lake-manifest.json: OK
+lakefile.toml: OK
+lean-toolchain: OK
+scripts/bundle.py: OK
+scripts/check.py: OK
+
+----- logs/metadata.log -----
+version v0.4 authors ['Hirofumi Nakano'] responsible_maintainers ['Hirofumi Nakano']
+repository https://github.com/nakanoh/szymanski-l5-shared-orders
+source d3dbc6f0a6e87ee69238d653b045db30ca5a6c63 176716384bb4e39c9c809cb4e26ac746493feb47 FormalConjectures/Wikipedia/SzymanskiConjecture.lean
+README and LICENSE PASS
+comparator_keys=4 targets=12 permitted_axioms=['propext', 'Quot.sound', 'Classical.choice']
+0387ce546e28213b21d8703bcbf011d95058cd5452f1eb4e38ba67471e0f9655 293 11541 Affine.lean
+5e3bf5babfc501f4b88b63ed98762426caee59829263f1c68712616f6e827b26 37 959 Arithmetic.lean
+4039988972796e79de21e18a806b5185a52e2e0c4539caa2585f0bc6a2df221c 15 559 Audit.lean
+69c17d9d3ce12491d7cb4c85afe4126bb64d33226e60c72b9711100ce0115dae 60 2269 Challenge.lean
+9f5edbf2794033bfcd6fc9db35de55e9f1caea43141309b0fbf2176f8540729e 258 9063 Separation.lean
+c0b8692b92272521cf42bf1b8c93d424667f035323d73b8e572fa1095974cd78 60 2161 Solution.lean
+db903546aaf0ab6cd402deae948dc15e95ae50c77a8030eb1b6191ee630cd9bd 260 8770 Width.lean
+lean_files=7 symlinks=0 missing_module_headers=0 prohibited_tokens=0
+privacy_files=22 path_secret_private_id_hits=0
+metadata PASS
+
+----- logs/toolchain.log -----
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+
+----- logs/sandbox.log -----
+bubblewrap 0.9.0
+Bubblewrap AppArmor profile loaded and namespace probe passed
+
+----- logs/build.log -----
+✔ [2370/2394] Built Arithmetic (534ms)
+✔ [2380/2394] Built Affine (1.1s)
+✔ [2382/2394] Built Separation (1.2s)
+✔ [2384/2394] Built Width (924ms)
+✔ [2386/2394] Built Challenge (652ms)
+✔ [2389/2394] Built Solution (651ms)
+ℹ [2392/2394] Built Audit (565ms)
+info: Audit.lean:4:0: 'Szymanski.Verified.fixed_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:5:0: 'Szymanski.Verified.parallel_eq_congestion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:6:0: 'Szymanski.Verified.matching_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:7:0: 'Szymanski.Verified.shared_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:8:0: 'Szymanski.Verified.exact_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:9:0: 'Szymanski.Verified.threshold_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:10:0: 'Szymanski.Verified.involutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:11:0: 'Szymanski.Verified.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:12:0: 'Szymanski.Verified.gap' depends on axioms: [propext, Quot.sound]
+info: Audit.lean:13:0: 'Szymanski.Verified.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:14:0: 'Szymanski.Verified.rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:15:0: 'Szymanski.Verified.ratio' depends on axioms: [propext, Quot.sound]
+Build completed successfully (2394 jobs).
+
+----- logs/axioms.log -----
+'Szymanski.Verified.fixed_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Szymanski.Verified.parallel_eq_congestion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Szymanski.Verified.matching_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Szymanski.Verified.shared_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Szymanski.Verified.exact_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Szymanski.Verified.threshold_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Szymanski.Verified.involutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Szymanski.Verified.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Szymanski.Verified.gap' depends on axioms: [propext, Quot.sound]
+'Szymanski.Verified.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Szymanski.Verified.rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Szymanski.Verified.ratio' depends on axioms: [propext, Quot.sound]
+
+----- logs/leanchecker.log -----
+$ leanchecker -v Affine
+replaying Affine
+leanchecker Affine PASS exit=0
+$ leanchecker -v Arithmetic
+replaying Arithmetic
+leanchecker Arithmetic PASS exit=0
+$ leanchecker -v Audit
+replaying Audit
+leanchecker Audit PASS exit=0
+$ leanchecker -v Challenge
+replaying Challenge
+leanchecker Challenge PASS exit=0
+$ leanchecker -v Separation
+replaying Separation
+leanchecker Separation PASS exit=0
+$ leanchecker -v Solution
+replaying Solution
+leanchecker Solution PASS exit=0
+$ leanchecker -v Width
+replaying Width
+leanchecker Width PASS exit=0
+leanchecker PASS modules=7
+
+----- logs/comparator.log -----
+Resolving dependencies
+Building Challenge
+Build completed successfully (2388 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Szymanski.Verified.fixed_order, Szymanski.Verified.parallel_eq_congestion, Szymanski.Verified.matching_family, Szymanski.Verified.shared_width, Szymanski.Verified.exact_load, Szymanski.Verified.threshold_count, Szymanski.Verified.involutive, Szymanski.Verified.separation, Szymanski.Verified.gap, Szymanski.Verified.strict, Szymanski.Verified.rounding, Szymanski.Verified.ratio, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Solution
+Build completed successfully (2388 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Szymanski.Verified.fixed_order, Szymanski.Verified.parallel_eq_congestion, Szymanski.Verified.matching_family, Szymanski.Verified.shared_width, Szymanski.Verified.exact_load, Szymanski.Verified.threshold_count, Szymanski.Verified.involutive, Szymanski.Verified.separation, Szymanski.Verified.gap, Szymanski.Verified.strict, Szymanski.Verified.rounding, Szymanski.Verified.ratio, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+
+----- logs/imports.log -----
+Mathlib.Algebra.Module.Pi
+Mathlib.Algebra.Module.Submodule.LinearMap
+Mathlib.Data.Finset.Max
+Mathlib.Data.Fintype.EquivFin
+Mathlib.Data.Fintype.Pi
+Mathlib.Data.Nat.Find
+Mathlib.Data.ZMod.Basic
