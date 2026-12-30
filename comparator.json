@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Szymanski.Verified.fixed_order",
+    "Szymanski.Verified.parallel_eq_congestion",
+    "Szymanski.Verified.matching_family",
+    "Szymanski.Verified.shared_width",
+    "Szymanski.Verified.exact_load",
+    "Szymanski.Verified.threshold_count",
+    "Szymanski.Verified.involutive",
+    "Szymanski.Verified.separation",
+    "Szymanski.Verified.gap",
+    "Szymanski.Verified.strict",
+    "Szymanski.Verified.rounding",
+    "Szymanski.Verified.ratio"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

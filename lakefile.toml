@@ -24,3 +24,6 @@ name = "Solution"
 
 [[lean_lib]]
 name = "Audit"
+
+[[lean_lib]]
+name = "Width"

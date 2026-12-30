@@ -1,0 +1,115 @@
+name: Lean verification
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    env:
+      MATHLIB_NO_CACHE_ON_UPDATE: "1"
+      LEAN_NUM_THREADS: "2"
+      COMPARATOR_BWRAP: bwrap
+    steps:
+      - name: Check out the exact revision
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Install verification dependencies
+        run: |
+          set -euo pipefail
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get -o Acquire::Retries=3 install -y --no-install-recommends apparmor apparmor-profiles apparmor-utils bubblewrap python3-yaml zstd
+          mkdir -p verification-logs
+
+      - name: Check source inventory, metadata and proof restrictions
+        run: |
+          set -euo pipefail
+          python3 scripts/check.py manifest
+          sha256sum -c SHA256SUMS | tee verification-logs/manifest.log
+          git rev-parse HEAD | tee verification-logs/revision.log
+          git log -1 --format='%an <%ae>%n%cn <%ce>' | tee verification-logs/authors.log
+          test "$(grep -Fxc 'Hirofumi Nakano <548145+nakanoh@users.noreply.github.com>' verification-logs/authors.log)" = 2
+          /usr/bin/python3 scripts/check.py metadata | tee verification-logs/metadata.log
+
+      - name: Load the Bubblewrap AppArmor profile and test namespaces
+        run: |
+          set -euo pipefail
+          profile=bwrap-userns-restrict
+          sudo install -m 0644 /usr/share/apparmor/extra-profiles/$profile /etc/apparmor.d/$profile
+          sudo apparmor_parser -r /etc/apparmor.d/$profile
+          {
+            bwrap --version
+            bwrap --unshare-all --die-with-parent --ro-bind / / --dev /dev --proc /proc -- /usr/bin/true
+            echo "Bubblewrap AppArmor profile loaded and namespace probe passed"
+          } | tee verification-logs/sandbox.log
+
+      - name: Install Lean 4.36.0
+        run: |
+          set -euo pipefail
+          version=$(cut -d: -f2 lean-toolchain)
+          mkdir -p "$RUNNER_TEMP/lean"
+          curl -fsSL --retry 4 "https://github.com/leanprover/lean4/releases/download/$version/lean-${version#v}-linux.tar.zst" |
+            tar --zstd -x -C "$RUNNER_TEMP/lean" --strip-components=1
+          export PATH="$RUNNER_TEMP/lean/bin:$PATH"
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+          { lean --version; lake --version; } | tee verification-logs/toolchain.log
+          grep -F 'Lean (version 4.36.0,' verification-logs/toolchain.log
+
+      - name: Resolve dependencies and fetch the cache for all direct Mathlib imports
+        run: |
+          set -euo pipefail
+          test -s lake-manifest.json
+          python3 scripts/check.py imports | tee verification-logs/imports.log
+          mapfile -t modules < verification-logs/imports.log
+          lake exe cache get "${modules[@]}" 2>&1 | tee verification-logs/cache.log
+
+      - name: Build Challenge, Solution and Audit
+        run: |
+          set -euo pipefail
+          ulimit -s 262144
+          lake --wfail build 2>&1 | tee verification-logs/build.log
+
+      - name: Print and verify axioms of every target
+        run: |
+          set -euo pipefail
+          lake env lean Audit.lean 2>&1 | tee verification-logs/axioms.log
+          python3 scripts/check.py axioms verification-logs/axioms.log
+
+      - name: Replay every local module with leanchecker
+        run: |
+          set -euo pipefail
+          ulimit -s 262144
+          lake env python3 scripts/check.py leanchecker | tee verification-logs/leanchecker.log
+
+      - name: Run lake comparator inside the built-in Bubblewrap sandbox
+        run: |
+          set -euo pipefail
+          ulimit -s 262144
+          export COMPARATOR_BWRAP="$(command -v bwrap)"
+          test -x "$COMPARATOR_BWRAP"
+          lake comparator 2>&1 | tee verification-logs/comparator.log
+          python3 scripts/check.py comparator verification-logs/comparator.log
+
+      - name: Verify the archive content and digests
+        run: |
+          set -euo pipefail
+          git diff --exit-code
+          python3 scripts/check.py manifest
+          python3 scripts/bundle.py
+
+      - name: Publish the verification ZIP
+        uses: actions/upload-artifact@v7
+        with:
+          path: szymanski-l5-verification.zip
+          archive: false
+          if-no-files-found: error

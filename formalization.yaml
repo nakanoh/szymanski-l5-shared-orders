@@ -1,0 +1,113 @@
+version: "v0.4"
+project:
+  name: szymanski-l5-shared-orders
+  description: >
+    Directed congestion, cutwidth and parallel classes for shared dimension
+    orders on layered hypercubes. Partial formalization with an independent
+    separation example.
+  authors: ["Hirofumi Nakano"]
+  responsible_maintainers: ["Hirofumi Nakano"]
+  repository: https://github.com/nakanoh/szymanski-l5-shared-orders
+  license: Apache-2.0
+repository:
+  url: https://github.com/nakanoh/szymanski-l5-shared-orders
+  branch: main
+  role: substantive-development
+classification:
+  arxiv: [math.CO]
+  msc2020: ["05C38", "05C15", "05C70"]
+sources:
+  - title: Szymanski's conjecture
+    type: formalization
+    relationship: background
+    repository: https://github.com/google-deepmind/formal-conjectures
+    path: FormalConjectures/Wikipedia/SzymanskiConjecture.lean
+    commit: d3dbc6f0a6e87ee69238d653b045db30ca5a6c63
+    blob: 176716384bb4e39c9c809cb4e26ac746493feb47
+    declaration: SzymanskiConjecture.szymanski_conjecture
+    location: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/Wikipedia/SzymanskiConjecture.lean
+    license: Apache-2.0
+  - title: Shared orders for layered matchings
+    type: manuscript
+    relationship: background
+    archive: FC-scout-l5-szymanski-exact-20261230.zip
+    sha256: 98c5831ec8b274ff9d05801a07f30c9b8d8086ed0878aa1172ae88966893f0da
+    path: proof.md
+    proof_sha256: 2fcc836772660b3ff3eaa9eb4b1d644c93c9e42760ba6e74fd9d3a01e1b41d56
+    note: User-specified identifiers. Archive bytes and manuscript fidelity UNVERIFIED.
+automation:
+  methods:
+    - method: agent
+      framework: Codex
+      models: ["GPT-6"]
+      tool_setup: Lean 4.36.0, Mathlib, GitHub Codespaces and Actions
+      prompting_notes: Formalize the explicit claims in the supplied research brief and audit all dependencies.
+  spend_usd: not tracked
+  notes: AI-assisted development. The project owner supplied the research brief.
+review:
+  status: self-assessed
+  reviewers: []
+  notes: Automated verification only. No independent sign-off.
+fidelity:
+  divergences: >
+    Standalone coordinate model. The separation construction is independent.
+    Positive load convention. Direct width thresholds only. The manuscript
+    coefficient extraction and extremal width bounds are outside the proof.
+status:
+  scope: SELF-CONTAINED / EXPLICIT for the declarations listed below.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: Szymanski.Verified.fixed_order
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Szymanski.Verified.parallel_eq_congestion
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Szymanski.Verified.matching_family
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Szymanski.Verified.shared_width
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Szymanski.Verified.exact_load
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Szymanski.Verified.threshold_count
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Szymanski.Verified.involutive
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Szymanski.Verified.separation
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Szymanski.Verified.gap
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Szymanski.Verified.strict
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Szymanski.Verified.rounding
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Szymanski.Verified.ratio
+      file: Solution.lean
+      comparator_config: comparator.json
+verification:
+  toolchain: leanprover/lean4:v4.36.0
+  comparator: comparator.json
+  theorem_names:
+    - Szymanski.Verified.fixed_order
+    - Szymanski.Verified.parallel_eq_congestion
+    - Szymanski.Verified.matching_family
+    - Szymanski.Verified.shared_width
+    - Szymanski.Verified.exact_load
+    - Szymanski.Verified.threshold_count
+    - Szymanski.Verified.involutive
+    - Szymanski.Verified.separation
+    - Szymanski.Verified.gap
+    - Szymanski.Verified.strict
+    - Szymanski.Verified.rounding
+    - Szymanski.Verified.ratio
