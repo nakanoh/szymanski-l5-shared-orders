@@ -1,0 +1,21 @@
+{"query":"is:pr is:open Szymanski","repo":"google-deepmind/formal-conjectures","raw":{"issues":[]}}
+{"query":"is:pr is:open Szymański","repo":"google-deepmind/formal-conjectures","raw":{"issues":[]}}
+{"query":"is:pr is:open \"shared orders\"","repo":"google-deepmind/formal-conjectures","matched_prs":[{"issue_number":11226,"title":"feat(Wikipedia/PathPartitionConjecture): formalize the path partition conjecture","url":"https://github.com/google-deepmind/formal-conjectures/pull/11226"}]}
+{"query":"is:pr is:open \"hypercube routing\"","repo":"google-deepmind/formal-conjectures","raw":{"issues":[]}}
+{"query":"is:pr is:closed Szymanski","repo":"google-deepmind/formal-conjectures","matched_prs":[{"issue_number":9450,"title":"feat(Wikipedia): add Szymanski's conjecture","url":"https://github.com/google-deepmind/formal-conjectures/pull/9450"}]}
+{"query":"is:pr is:closed Szymański","repo":"google-deepmind/formal-conjectures","matched_prs":[{"issue_number":9450,"title":"feat(Wikipedia): add Szymanski's conjecture","url":"https://github.com/google-deepmind/formal-conjectures/pull/9450"}]}
+{"query":"is:pr is:closed \"shared orders\"","repo":"google-deepmind/formal-conjectures","raw":{"issues":[]}}
+{"query":"is:pr is:closed \"hypercube routing\"","repo":"google-deepmind/formal-conjectures","matched_prs":[{"issue_number":9450,"title":"feat(Wikipedia): add Szymanski's conjecture","url":"https://github.com/google-deepmind/formal-conjectures/pull/9450"}]}
+{"query":"is:pr is:merged Szymanski","repo":"google-deepmind/formal-conjectures","matched_prs":[{"issue_number":9450,"title":"feat(Wikipedia): add Szymanski's conjecture","url":"https://github.com/google-deepmind/formal-conjectures/pull/9450"}]}
+{"query":"is:pr is:merged Szymański","repo":"google-deepmind/formal-conjectures","matched_prs":[{"issue_number":9450,"title":"feat(Wikipedia): add Szymanski's conjecture","url":"https://github.com/google-deepmind/formal-conjectures/pull/9450"}]}
+{"query":"is:pr is:merged \"shared orders\"","repo":"google-deepmind/formal-conjectures","raw":{"issues":[]}}
+{"query":"is:pr is:merged \"hypercube routing\"","repo":"google-deepmind/formal-conjectures","matched_prs":[{"issue_number":9450,"title":"feat(Wikipedia): add Szymanski's conjecture","url":"https://github.com/google-deepmind/formal-conjectures/pull/9450"}]}
+{"query":"is:pr is:open Szymanski cutwidth","repo":"google-deepmind/formal-conjectures","raw":{"issues":[]}}
+{"query":"is:pr is:merged Szymanski cutwidth","repo":"google-deepmind/formal-conjectures","raw":{"issues":[]}}
+{"query":"is:pr is:closed Szymanski cutwidth","repo":"google-deepmind/formal-conjectures","raw":{"issues":[]}}
+{"query":"is:pr is:merged hypercube congestion","repo":"google-deepmind/formal-conjectures","raw":{"issues":[]}}
+{"query":"is:pr is:closed hypercube congestion","repo":"google-deepmind/formal-conjectures","raw":{"issues":[]}}
+{"query":"is:pr is:open hypercube congestion","repo":"google-deepmind/formal-conjectures","raw":{"issues":[]}}
+{"query":"is:pr is:closed Szymanski shared orders","repo":"google-deepmind/formal-conjectures","raw":{"issues":[]}}
+{"query":"is:pr is:merged Szymanski shared orders","repo":"google-deepmind/formal-conjectures","raw":{"issues":[]}}
+{"query":"is:pr is:open Szymanski shared orders","repo":"google-deepmind/formal-conjectures","raw":{"issues":[]}}
